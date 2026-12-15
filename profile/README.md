@@ -41,6 +41,41 @@ AI agents start from [llms.txt](https://aipel.co.uk/llms.txt) (tasks and how to 
 
 These repositories are **graduated**: they live in this organisation, have a tagged release, the MIT licence, passing tests, a valid capability manifest and a verified start. The Registry pins each one at a released commit.
 
+```mermaid
+flowchart TB
+  subgraph flow["Run by AIPE-Workflows"]
+    SPEC(["Specification"])
+    ED["Electrical Design<br/>operating point, stresses"]
+    SDB[("Semiconductor<br/>Database")]
+    MDB[("Magnetics<br/>Database")]
+    MD["Magnetics Design<br/>transformer, inductor"]
+    TD["Thermal Design<br/>temperatures, cooling"]
+    FS["Field Simulation<br/>finite-element check"]
+    CAD["CAD Agent<br/>3D geometry"]
+    PCB["PCB Agent<br/>boards"]
+
+    SPEC --> ED
+    ED --> SDB
+    ED --> MD
+    MDB --> MD
+    SDB --> TD
+    MD --> TD
+    MD --> FS
+    TD --> FS
+    TD --> CAD
+    FS --> CAD
+    CAD --> PCB
+  end
+
+  subgraph base["Shared by every step"]
+    CORE["Core<br/>schemas, units, evidence"]
+    REG["Registry<br/>index, verified starts"]
+    SKILLS["Simulation Skills<br/>procedures"]
+  end
+
+  PCB ~~~ REG
+```
+
 | Step | Repository | What it does |
 | :-- | :-- | :-- |
 | Shared contracts | [AIPE-Core](https://github.com/AIPE-Labs/AIPE-Core) | Engineering State and Component Stress schemas, SI units, evidence conventions and a validator. Runs no solver. |
@@ -57,8 +92,6 @@ These repositories are **graduated**: they live in this organisation, have a tag
 | The whole flow | [AIPE-Workflows](https://github.com/AIPE-Labs/AIPE-Workflows) | Runs the specialist tools as a checkpointed task graph and applies verification gates. |
 
 The reference example is a **10 kW dual-active-bridge converter (800 V to 400 V, 100 kHz, single-phase-shift modulation)** in [AIPE-Workflows](https://github.com/AIPE-Labs/AIPE-Workflows).
-
-![AIPE engineering feedback loop: learn, design, simulate, measure, share](images/aipe-labs-roadmap.png)
 
 ## Around the design flow
 
